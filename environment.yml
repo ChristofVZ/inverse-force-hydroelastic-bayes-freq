@@ -1,0 +1,14 @@
+# Python environment for the hydrodynamic computations (src/01_beam_model).
+#   conda env create -f environment.yml
+#   conda activate wave-inverse
+name: wave-inverse
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - capytaine=3.0.0
+  - numpy
+  - scipy
+  - h5py
+  - xarray
+  - psutil

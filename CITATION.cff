@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the article below."
+title: "Code for: Directional wave spectrum estimation from hydroelastic responses with smoothness priors and frequency-adaptive regularisation"
+version: 1.0.0
+authors:
+  - family-names: Van Zijl
+    given-names: C.
+  - family-names: Jovanova
+    given-names: J.
+    orcid: "https://orcid.org/0000-0001-8347-6386"
+  - family-names: Grammatikopoulos
+    given-names: A.
+    orcid: "https://orcid.org/0000-0003-1800-7406"
+repository-code: "https://github.com/ChristofVZ/inverse-force-hydroelastic-bayes-freq"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Directional wave spectrum estimation from hydroelastic responses with smoothness priors and frequency-adaptive regularisation"
+  authors:
+    - family-names: Van Zijl
+      given-names: C.
+    - family-names: Jovanova
+      given-names: J.
+    - family-names: Grammatikopoulos
+      given-names: A.
+  journal: "Probabilistic Engineering Mechanics"
+  status: submitted
