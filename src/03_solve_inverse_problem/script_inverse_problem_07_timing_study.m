@@ -59,7 +59,7 @@ end
 addpath(fullfile(repo_root, 'src', '03_solve_inverse_problem', 'solvers'));
 data_inverse = fullfile(repo_root, 'data', '03_solve_inverse_problem');
 results_dir = fullfile(data_inverse, 'results_paper');
-table_dir = fullfile(repo_root, 'diagnostics', '03_solve_inverse_problem', 'manuscript', 'tables');
+table_dir = fullfile(repo_root, 'manuscript', 'tables');
 if ~isfolder(table_dir), mkdir(table_dir); end
 
 S = load(fullfile(data_inverse, 'data_inverse_problem_01_settings_default.mat'), 'cfg');

@@ -69,7 +69,7 @@ fprintf('Project root: %s\n', repo_root);
 
 data_beam = fullfile(repo_root, 'data', '01_beam_model');
 diag_dir = fullfile(repo_root, 'diagnostics', '01_beam_model');
-table_dir = fullfile(repo_root, 'diagnostics', '03_solve_inverse_problem', 'manuscript', 'tables');
+table_dir = fullfile(repo_root, 'manuscript', 'tables');
 for d = {diag_dir, table_dir}
     if ~isfolder(d{1}), mkdir(d{1}); end
 end

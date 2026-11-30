@@ -44,7 +44,7 @@ while ~isfile(fullfile(repo_root, '.project-root.txt'))
     repo_root = parent;
 end
 data_beam = fullfile(repo_root, 'data', '01_beam_model');
-fig_dir = fullfile(repo_root, 'diagnostics', '03_solve_inverse_problem', 'manuscript', 'figures');
+fig_dir = fullfile(repo_root, 'manuscript', 'figures');
 if ~isfolder(fig_dir), mkdir(fig_dir); end
 
 %% Load

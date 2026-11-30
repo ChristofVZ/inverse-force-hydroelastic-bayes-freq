@@ -93,7 +93,7 @@ if ~ismember('BaseID', C.Properties.VariableNames)
 end
 C.BaseID = string(C.BaseID);
 
-manuscript_root = fullfile(repo_root, 'diagnostics', '03_solve_inverse_problem', 'manuscript');
+manuscript_root = fullfile(repo_root, 'manuscript');
 dirs.paper = fullfile(manuscript_root, 'figures');
 dirs.working = fullfile(manuscript_root, 'figures', 'working');
 dirs.table = fullfile(manuscript_root, 'tables');

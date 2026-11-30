@@ -58,7 +58,7 @@ end
 data_inverse = fullfile(repo_root, 'data', '03_solve_inverse_problem');
 catalog_file = fullfile(data_inverse, ...
     'data_inverse_problem_04_results_catalog_default.mat');
-manuscript_root = fullfile(repo_root, 'diagnostics', '03_solve_inverse_problem', 'manuscript');
+manuscript_root = fullfile(repo_root, 'manuscript');
 table_dir = fullfile(manuscript_root, 'tables');
 fig_dir = fullfile(manuscript_root, 'figures');
 for d = {table_dir, fig_dir}

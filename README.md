@@ -37,13 +37,15 @@ src/01_beam_model/                 Pipeline 1: beam, panel mesh, hydrodynamics, 
 src/02_solve_forward_problem/      Pipeline 2: simulated records and response cross-spectra
 src/03_solve_inverse_problem/      Pipeline 3: inverse cases, estimators, tables and figures
     solvers/                       estimator functions (added to the path by the scripts)
-data/                              created by the scripts (not tracked)
-diagnostics/                       created by the scripts (not tracked); manuscript outputs
+data/                              intermediate results of each pipeline (created, not tracked)
+manuscript/figures/, tables/       every figure and table of the article (created, not tracked)
+diagnostics/                       quick-look check plots of each pipeline (created, not tracked)
 ```
 
-Every script writes its results to `data/<pipeline>/`; the manuscript tables
-and figures are written to `diagnostics/03_solve_inverse_problem/manuscript/`
-(`figures/`, `tables/`).
+Intermediate results go to `data/<pipeline>/`. Every figure and table of
+the article, from whichever pipeline, goes to `manuscript/figures/` and
+`manuscript/tables/`; these two folders can be copied to the LaTeX project
+as they are.
 
 ## Running the pipelines
 
