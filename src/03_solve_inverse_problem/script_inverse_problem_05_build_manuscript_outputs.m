@@ -2098,7 +2098,7 @@ function local_fig_two_peaked(D9, D, paper, style, dirs)
     % colour bar in column 13 beside them only. Rows 4-5: (d) and (e), half
     % the width each. Rows 6-7: (f) and (g), half the width each.
     [fig, fs] = local_new_figure(paper, style, 1.0, 1.10, [60 60 1300 1400]);
-    tl = tiledlayout(fig, 7, 13, 'TileSpacing', 'compact', 'Padding', 'tight');
+    tl = tiledlayout(fig, 7, 12, 'TileSpacing', 'compact', 'Padding', 'tight');   % FIX 29: 12 columns; the colour bar belongs to panel (c)
     Sx = {St, local_spectrum(R, paper.main, paper.mode), local_spectrum(R, paper.main, paper.best)};
     ttl = ["simulated", "aCM", "best single $q$"];
     for j = 1:3
@@ -2106,14 +2106,20 @@ function local_fig_two_peaked(D9, D, paper, style, dirs)
         local_polar(ax, R.inverse.omega_abs, R.inverse.beta_deg, Sx{j}, clim_log, wmax, fs);
         local_label(ax, j, style, fs, ttl(j));
     end
-    cb = local_add_colorbar(ax, fs);
-    cb.Layout.Tile = 13; cb.Layout.TileSpan = [3 1];   % FIX 23: beside the polar plots only
+    % FIX 29: the colour bar is attached to panel (c) itself ('eastoutside'),
+    % so it and its labels stay inside the tile of (c) instead of a layout
+    % tile at the edge of the figure, where the labels were cut off.
+    cb = colorbar(ax, 'eastoutside');
+    cb.TickLabelInterpreter = 'latex';
+    cb.Label.String = '$\log_{10} S(\omega,\beta)$';
+    cb.Label.Interpreter = 'latex';
+    cb.FontSize = fs;
     col = {[0.85 0.33 0.10], [0.49 0.18 0.56], [0 0.45 0.74]};   % FIX 23: DP-E, ML-S, aCM as in Figs 8, 9
     lw = [1.3 1.1 1.3];
     w = D.w; pk = max(D.S1t); fl = 1e-3 * pk;
     sig = D.S1t > fl; xl = [w(find(sig, 1)), w(find(sig, 1, 'last'))];
     % (d) frequency spectrum
-    ax = nexttile(tl, 3 * 13 + 1, [2 6]); hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
+    ax = nexttile(tl, 3 * 12 + 1, [2 6]); hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
     fill(ax, [D9.w; flipud(D9.w)], [max(min(D9.Sw, [], 2), fl); flipud(max(max(D9.Sw, [], 2), fl))], ...
         col{3}, 'FaceAlpha', 0.2, 'EdgeColor', 'none', 'HandleVisibility', 'off');
     h = gobjects(4, 1);
@@ -2124,7 +2130,7 @@ function local_fig_two_peaked(D9, D, paper, style, dirs)
     xlabel(ax, '$\omega$ [rad/s]', 'Interpreter', 'latex'); ylabel(ax, '$S(\omega)$', 'Interpreter', 'latex');
     local_axes_style(ax, fs); local_panel_letter(ax, 4, fs);
     % (e) q_k / q (only the lines inside the panel)
-    ax = nexttile(tl, 3 * 13 + 7, [2 6]); hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
+    ax = nexttile(tl, 3 * 12 + 7, [2 6]); hold(ax, 'on'); grid(ax, 'on'); box(ax, 'on');
     in = D.lines >= xl(1) & D.lines <= xl(2);
     S1l = interp1(w, D.S1t, D.lines, 'linear', 0);
     yyaxis(ax, 'right');
@@ -2148,7 +2154,7 @@ function local_fig_two_peaked(D9, D, paper, style, dirs)
     axd = gobjects(numel(D.kpk), 1);
     for p = 1:numel(D.kpk)
         kk = D.kpk(p);
-        ax = nexttile(tl, 5 * 13 + 1 + 6 * (p - 1), [2 6]); hold(ax, 'on'); axd(p) = ax; grid(ax, 'on'); box(ax, 'on');
+        ax = nexttile(tl, 5 * 12 + 1 + 6 * (p - 1), [2 6]); hold(ax, 'on'); axd(p) = ax; grid(ax, 'on'); box(ax, 'on');
         [bm, y] = local_mirror(D.b, local_side(D.St(kk, :), D.b).', paper);
         plot(ax, bm, y, 'k-', 'LineWidth', 1.8);
         for i = 1:3
